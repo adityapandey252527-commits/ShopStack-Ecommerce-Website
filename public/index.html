@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopStack | Online Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topline">Free delivery on orders above ₹999 · Easy returns</div>
+  <header class="header">
+    <a class="brand" href="#"><span class="brand-mark">S</span> ShopStack</a>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products, categories..."></div>
+    <div class="header-actions">
+      <a class="text-btn account-nav" href="/account">My account</a>
+      <a class="text-btn admin-nav" id="adminNav" href="/admin" hidden>Admin panel</a>
+      <button class="text-btn" id="accountBtn" type="button">Sign in</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT</p>
+        <h1>Good finds.<br><span>Better prices.</span></h1>
+        <p class="hero-description">Discover useful essentials for your style, tech and home — all in one place.</p>
+        <a class="primary-btn" href="#products">Explore collection <span>→</span></a>
+        <div class="hero-proof"><span>✓</span> Curated products <span>·</span> Secure checkout demo</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Modern shopping store">
+        <div class="floating-note"><span class="note-dot"></span><div><strong>Fresh picks</strong><small>Made for your everyday</small></div></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">↗</span><div><strong>Easy shopping</strong><small>Simple, smooth experience</small></div></div>
+      <div><span class="benefit-icon">◇</span><div><strong>Quality picks</strong><small>Everyday essentials</small></div></div>
+      <div><span class="benefit-icon">⌂</span><div><strong>Delivered to you</strong><small>Checkout in a few steps</small></div></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR COLLECTION</p><h2>Shop the essentials</h2><p class="muted">Thoughtful picks for everyday life.</p></div>
+        <select id="categorySelect" aria-label="Filter by category"><option>All</option></select>
+      </div>
+      <div id="statusMessage" class="status-message">Loading products...</div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+    <section class="newsletter"><div><p class="eyebrow">STAY IN THE LOOP</p><h2>Good things, occasionally.</h2><p>New finds and useful updates, without the clutter.</p></div><form id="newsletterForm"><input type="email" placeholder="Your email address" required><button class="primary-btn">Join us</button></form></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span> ShopStack</a><span>© 2026 ShopStack</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag</h2></div><button class="close-btn" data-close>×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><p class="small-muted">Delivery and taxes are calculated at checkout.</p><button class="primary-btn full-btn" id="checkoutBtn">Proceed to checkout →</button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <p class="eyebrow">ALMOST THERE</p><h2>Checkout</h2><p class="muted">Enter your details to place a demo order.</p>
+    <form id="checkoutForm" class="form-stack">
+      <label>Full name<input name="customerName" required minlength="2" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Delivery address<textarea name="address" required minlength="8" placeholder="House, street, city, PIN code"></textarea></label>
+      <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div>
+      <button class="primary-btn full-btn" type="submit">Place order</button>
+    </form>
+  </div>
+
+  <div class="modal" id="authModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <p class="eyebrow">WELCOME TO ShopStack</p><h2 id="authTitle">Sign in</h2><p class="muted">Sign in or create an account.</p>
+    <form id="authForm" class="form-stack">
+      <label id="nameField" class="hidden">Full name<input name="name" minlength="2" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+      <button class="primary-btn full-btn" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button class="switch-auth" id="switchAuth">New here? Create an account</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
